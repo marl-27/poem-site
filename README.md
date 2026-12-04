@@ -1,13 +1,14 @@
 # poem-site
 
-A new product project. This repository holds only fictional or public sample content.
+The website of the poet LA Martin, built with Jekyll and published by GitHub Pages at
+lamartin.net.
 
 ## Where the content lives
 
 | To change… | Edit this file |
 |---|---|
 | Published and forthcoming work | `_data/publications.yml` |
-| Name, email, Instagram, photo and its description | `_config.yml` (the `poet:` section at the top) |
+| Name, email (shown as plain text), Instagram handle, photo and its description | `_config.yml` (the `poet:` section at the top) |
 | The menu | `_data/navigation.yml` |
 
 You never need to touch the HTML to update content. GitHub Pages rebuilds the site
