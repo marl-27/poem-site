@@ -1,12 +1,21 @@
-/* "Statement": one typeface, white page, one bold colour, no decoration.
+/* "Statement": Helvetica for text, Archivo Black for the name, white page, one bold colour.
    Helvetica is used from the visitor's own device (no download). Devices without it
-   show Arial or their own system sans instead. */
+   show Arial or their own system sans instead. The name alone uses Archivo Black
+   (self-hosted, SIL Open Font Licence). */
+@font-face {
+  font-family: "Archivo Black";
+  src: url("fonts/ArchivoBlack-Regular.woff2") format("woff2");
+  font-weight: 400 900;   /* only one weight exists: never fake a bolder one */
+  font-display: swap;
+}
 :root {
   --font: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
   --bg: #ffffff;
   --text: #380f08;      /* very dark tomato, on white 16.9:1 */
   --muted: #5e504c;     /* warm grey, on white 7.7:1 */
-  --accent: #c8341b;    /* tomato, on white 5.3:1 */
+  --accent: #c8341b;    /* tomato, on white 5.3:1; vs --text 3.2:1, so links read without underlines */
+  --hover: #b8860b;     /* gold, on white 3.25:1: only for large or bold text */
+  --display: "Archivo Black", var(--font);
   --rule: var(--text);
   --measure: 36rem;
 }
@@ -77,9 +86,11 @@ main, footer { text-align: center; }
 main { padding: 2.5rem 0 3rem; }
 
 h1 {
-  font-size: clamp(3rem, 15vw, 5.75rem);
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 12.5vw, 5rem);
   font-weight: 700;
-  letter-spacing: -0.035em;
+  text-transform: uppercase;   /* caps by CSS so screen readers read the name normally */
+  letter-spacing: -0.01em;
   line-height: 0.95;
   margin: 1.5rem 0 0;
   color: var(--accent);
@@ -108,16 +119,17 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
 .works li { margin: 0 0 1.6rem; }
 .works .title { font-weight: 700; font-size: 1.2rem; }
 .works .meta { display: block; color: var(--muted); font-size: 0.95rem; }
-.works a { text-decoration: none; }
-.works a .title {
+/* Links: tomato, bold and large (so 3:1 contrast applies), no underline at rest.
+   On hover or keyboard focus they turn gold AND gain an underline, so the change
+   doesn't rely on colour alone. */
+.works a, .contact-list a { text-decoration: none; }
+.works a:hover, .works a:focus-visible,
+.contact-list a:hover, .contact-list a:focus-visible { color: var(--hover); }
+.works a:hover .title, .works a:focus-visible .title,
+.contact-list a:hover, .contact-list a:focus-visible {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
-}
-.works a:hover .title {                     /* the bit of fun: underline becomes a highlighter */
-  text-decoration-thickness: 0.35em;
-  text-underline-offset: -0.05em;
-  text-decoration-skip-ink: none;
 }
 .tag {
   font-size: 0.72rem;
@@ -131,6 +143,7 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
 
 .contact-list { list-style: none; margin: 2rem 0 0; padding: 0; font-size: 1.1rem; }
 .contact-list li { margin: 0 0 0.75rem; }
+.contact-list a { font-weight: 700; font-size: 1.2rem; }
 
 footer {
   padding: 1.5rem 0 2rem;
