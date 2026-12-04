@@ -5,6 +5,14 @@ description: How to contact the poet.
 ---
     <h1>Contact</h1>
     <ul class="contact-list">
-      <li>Email: <a href="mailto:{{ site.poet.email }}">{{ site.poet.email }}</a></li>
-      <li>Instagram: <a href="https://www.instagram.com/{{ site.poet.instagram }}/">@{{ site.poet.instagram }} on Instagram</a></li>
+      <li class="email"><span class="visually-hidden">Email: </span>{{ site.poet.email_display }}</li>
+      <li>
+        <a class="icon-link" href="https://www.instagram.com/{{ site.poet.instagram }}/" aria-label="{{ site.poet.name }} on Instagram">
+          <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="12" cy="12" r="4.25" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="17.4" cy="6.6" r="1.5" fill="currentColor"/>
+          </svg>
+        </a>
+      </li>
     </ul>

@@ -15,14 +15,14 @@
 {%- for key in keys %}
       {%- assign i = key | split: "-" | last | minus: 1000 -%}
       {%- assign p = pubs[i] -%}
-      {%- capture meta %}{{ p.journal }}{% if p.closed %} (now closed){% endif %}, {{ p.year }}{% endcapture %}
+      {%- capture meta %}{{ p.journal | escape }}{% if p.closed %} (now closed){% endif %}, {{ p.year }}{% endcapture %}
+      {%- capture tags %}{% if p.forthcoming %} <span class="tag">(forthcoming)</span>{% endif %}{% if p.prize %} <span class="tag">({{ p.prize | escape }})</span>{% endif %}{% endcapture %}
       <li>
       {%- if p.url and p.closed != true %}
-        <a href="{{ p.url }}"><span class="title">{{ p.title }}</span>
+        <a href="{{ p.url }}"><span class="title">{{ p.title | escape }}</span>{{ tags }}
           <span class="meta">{{ meta }}</span><span class="visually-hidden"> (journal website)</span></a>
-        {%- if p.forthcoming %} <span class="tag">(forthcoming)</span>{% endif %}
       {%- else %}
-        <span class="title">{{ p.title }}</span>{% if p.forthcoming %} <span class="tag">(forthcoming)</span>{% endif %}
+        <span class="title">{{ p.title | escape }}</span>{{ tags }}
         <span class="meta">{{ meta }}</span>
       {%- endif %}
       </li>

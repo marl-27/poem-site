@@ -26,7 +26,8 @@ everything newest first:
 ```
 
 Optional extras: `month: 5` (orders pieces within a year), `forthcoming: true`
-(shows a "Forthcoming" label) and `closed: true` (the journal has closed: shows
+(shows a "Forthcoming" label), `prize: Commended` (shows any short label in the
+same style, such as "Runner-up") and `closed: true` (the journal has closed: shows
 "(now closed)" and never a link). Keep the two-space indentation; if it's wrong,
 GitHub reports a failed build and the live site stays as it was.
 

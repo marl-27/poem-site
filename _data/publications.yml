@@ -8,32 +8,43 @@
 #   month:        1-12, optional: only used to order pieces within a year
 #   url:          link to read it online, optional: leave out if not online
 #   forthcoming:  true, optional: shows a "Forthcoming" label
+#   prize:        optional label in the same style, e.g. Commended or
+#                 Runner-up, Bridport Prize (keep it short: it shows in capitals)
 #   closed:       true, optional: the journal has closed; shows "(now closed)"
 #                 and never shows a link
 #
-# Placeholder entries until launch.
+# Tip: put titles in "double quotes" if they contain a colon, # or start with
+# a symbol.
 
-- title: Lorem Ipsum at Low Tide
-  journal: The Harbour Review
-  year: 2027
-  forthcoming: true
-
-- title: Dolor Sit Amet
-  journal: Saltmarsh Quarterly
-  year: 2026
-  url: https://example.com/
-
-- title: Consectetur
-  journal: The Moth Lantern
-  year: 2025
-  url: https://example.com/
-
-- title: Adipiscing Elit
-  journal: Fernhill Journal
+- title: "Worm"
+  journal: "Stone of Madness Press"
   year: 2024
-  closed: true
+  url: https://stoneofmadnesspress.com/la-martin
 
-- title: Sed Do Eiusmod
-  journal: Copper Kettle Poetry
+- title: "Would you still love me?"
+  journal: "Writers' & Artists' Short Story Competition"
   year: 2023
-  url: https://example.com/
+  prize: Runner-up
+  url: https://www.writersandartists.co.uk/advice/writers-artists-short-story-competition-2023-shortlist-and-winners-announced
+
+- title: "The Darkroom"
+  journal: "Rust & Moth"
+  year: 2022
+  url: https://rustandmoth.com/work/the-darkroom/
+
+- title: "In the land of poetry I was"
+  journal: "Stone of Madness Press"
+  year: 2020
+  url: https://stoneofmadnesspress.com/lorna-martin
+
+- title: "Ode to Denial"
+  journal: "Waltham Forest Poetry Competition"
+  year: 2019
+  prize: Commended
+  url: https://pctothepowerof2.wordpress.com/2019winners/#Denial
+
+- title: "The ocean has nothing to say to me"
+  journal: "Occulum"
+  year: 2018
+  month: 10
+  url: https://occulum.net/2018/10/30/the-ocean-has-nothing-to-say-to-me-by-lorna-martin/

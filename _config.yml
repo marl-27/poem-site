@@ -3,11 +3,11 @@
 # (The local preview needs restarting after changes to this file.)
 # ---------------------------------------------------------------
 poet:
-  name: Poet Name
-  email: hello@example.com
-  instagram: example          # the handle, without the @
-  photo: images/headshot.svg
-  photo_alt: "Cartoon portrait of Poet Name, smiling, with shoulder-length dark brown hair and a blue-grey top."
+  name: LA Martin
+  email_display: "lamartin272 [@] gmail [.] com"   # shown as plain text, not a link
+  instagram: lamartinpoems    # the handle, without the @
+  photo: images/la-martin.jpg
+  photo_alt: "LA Martin, a headshot with plants in the background."
 
 lang: en-GB
 
