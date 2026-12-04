@@ -1,0 +1,30 @@
+{%- comment -%}
+  Lists _data/publications.yml newest first (by year, then month).
+  A piece is linked only if it has a url and its journal hasn't closed.
+{%- endcomment -%}
+{%- assign pubs = site.data.publications -%}
+{%- assign keys = "" | split: "" -%}
+{%- for p in pubs -%}
+  {%- assign month = p.month | default: 0 | plus: 100 -%}
+  {%- assign n = forloop.index0 | plus: 1000 -%}
+  {%- capture key %}{{ p.year }}-{{ month }}-{{ n }}{% endcapture -%}
+  {%- assign keys = keys | push: key -%}
+{%- endfor -%}
+{%- assign keys = keys | sort | reverse -%}
+    <ul class="works">
+{%- for key in keys %}
+      {%- assign i = key | split: "-" | last | minus: 1000 -%}
+      {%- assign p = pubs[i] -%}
+      {%- capture meta %}{{ p.journal }}{% if p.closed %} (now closed){% endif %}, {{ p.year }}{% endcapture %}
+      <li>
+      {%- if p.url and p.closed != true %}
+        <a href="{{ p.url }}"><span class="title">{{ p.title }}</span>
+          <span class="meta">{{ meta }}</span><span class="visually-hidden"> (journal website)</span></a>
+        {%- if p.forthcoming %} <span class="tag">(forthcoming)</span>{% endif %}
+      {%- else %}
+        <span class="title">{{ p.title }}</span>{% if p.forthcoming %} <span class="tag">(forthcoming)</span>{% endif %}
+        <span class="meta">{{ meta }}</span>
+      {%- endif %}
+      </li>
+{%- endfor %}
+    </ul>

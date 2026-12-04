@@ -1,0 +1,11 @@
+# The menu shown on every page, in order.
+#   label:  the text shown
+#   href:   the file it links to
+#   path:   the page's address in the site (used to highlight the current page)
+
+- label: Home
+  href: index.html
+  path: /
+- label: Contact
+  href: contact.html
+  path: /contact.html

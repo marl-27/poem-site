@@ -1,0 +1,39 @@
+# Published and forthcoming work. Order in this file doesn't matter:
+# the site lists everything newest first.
+#
+# For each piece:
+#   title:        the poem's title (required)
+#   journal:      where it appeared (required)
+#   year:         e.g. 2026 (required)
+#   month:        1-12, optional: only used to order pieces within a year
+#   url:          link to read it online, optional: leave out if not online
+#   forthcoming:  true, optional: shows a "Forthcoming" label
+#   closed:       true, optional: the journal has closed; shows "(now closed)"
+#                 and never shows a link
+#
+# Placeholder entries until launch.
+
+- title: Lorem Ipsum at Low Tide
+  journal: The Harbour Review
+  year: 2027
+  forthcoming: true
+
+- title: Dolor Sit Amet
+  journal: Saltmarsh Quarterly
+  year: 2026
+  url: https://example.com/
+
+- title: Consectetur
+  journal: The Moth Lantern
+  year: 2025
+  url: https://example.com/
+
+- title: Adipiscing Elit
+  journal: Fernhill Journal
+  year: 2024
+  closed: true
+
+- title: Sed Do Eiusmod
+  journal: Copper Kettle Poetry
+  year: 2023
+  url: https://example.com/

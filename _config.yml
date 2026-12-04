@@ -1,4 +1,19 @@
-# Jekyll settings, used by GitHub Pages and the local preview.
+# ---------------------------------------------------------------
+# About the poet: used on every page.
+# (The local preview needs restarting after changes to this file.)
+# ---------------------------------------------------------------
+poet:
+  name: Poet Name
+  email: hello@example.com
+  instagram: example          # the handle, without the @
+  photo: images/headshot.svg
+  photo_alt: "Cartoon portrait of Poet Name, smiling, with shoulder-length dark brown hair and a blue-grey top."
+
+lang: en-GB
+
+# ---------------------------------------------------------------
+# Jekyll settings: no need to change these.
+# ---------------------------------------------------------------
 
 # No theme: the site uses only its own style.css.
 theme: null

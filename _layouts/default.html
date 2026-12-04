@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} – {{ site.poet.name }}{% else %}{{ site.poet.name }}, poet{% endif %}</title>
+  <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.poet.name }}: published poems and where to read them.{% endif %}">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <nav aria-label="Main">
+      <ul>
+        {%- for item in site.data.navigation %}
+        <li><a href="{{ item.href }}"{% if page.url == item.path %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+{{ content }}
+  </main>
+
+  <footer>
+    <p>© {{ site.poet.name }}</p>
+  </footer>
+</body>
+</html>
