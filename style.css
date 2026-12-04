@@ -1,18 +1,22 @@
-/* One typeface, lots of space, no decoration. System serif stack: no font download. */
+/* "Statement": one typeface, white page, one bold colour, no decoration.
+   Helvetica is used from the visitor's own device (no download). Devices without it
+   show Arial or their own system sans instead. */
 :root {
-  --text: #1f1f1f;      /* on --bg: ~15.6:1 */
-  --muted: #595959;     /* on --bg: ~6.8:1 */
-  --bg: #fdfcf9;
-  --accent: #6b2d2d;    /* links, on --bg: ~9.6:1 */
+  --font: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --bg: #ffffff;
+  --text: #380f08;      /* very dark tomato, on white 16.9:1 */
+  --muted: #5e504c;     /* warm grey, on white 7.7:1 */
+  --accent: #c8341b;    /* tomato, on white 5.3:1 */
+  --rule: var(--text);
   --measure: 36rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  font-family: var(--font);
   font-size: 100%;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--text);
   background: var(--bg);
   -webkit-text-size-adjust: 100%;
@@ -40,47 +44,101 @@ header, main, footer {
 
 header { padding: 1.5rem 0 0; }
 
+/* Menu: right-aligned, small spaced capitals */
 nav ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 0.25rem 1.5rem;
 }
-nav a { display: inline-block; padding: 0.5rem 0; }   /* comfortable tap target */
-nav a[aria-current="page"] { color: var(--text); text-decoration: none; font-weight: 700; }
+nav a {
+  display: inline-block;
+  padding: 0.5rem 0;                       /* comfortable tap target */
+  color: var(--text);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+nav a:hover,
+nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.45em;
+  text-decoration-color: var(--accent);
+}
 
+/* Everything else centred */
+main, footer { text-align: center; }
 main { padding: 2.5rem 0 3rem; }
 
-h1 { font-size: 2.25rem; line-height: 1.15; font-weight: 400; margin: 1.25rem 0 0; }
-h2 { font-size: 1.125rem; font-weight: 700; margin: 3rem 0 1rem; }
+h1 {
+  font-size: clamp(3rem, 15vw, 5.75rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  margin: 1.5rem 0 0;
+  color: var(--accent);
+}
+h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin: 3.5rem 0 1rem;
+}
 
-a { color: var(--accent); text-underline-offset: 0.15em; }
-a:hover { text-decoration-thickness: 2px; }
+a { color: var(--accent); text-underline-offset: 0.2em; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 .headshot {
   display: block;
-  width: 8rem;
-  height: 8rem;
+  margin: 0 auto;
+  width: 9.5rem;
+  height: 9.5rem;
   border-radius: 50%;
 }
 
+/* Published work */
 .works { list-style: none; margin: 0; padding: 0; }
-.works li { margin: 0 0 1.25rem; }
-.works .title { font-style: italic; }
-.works .meta { display: block; color: var(--muted); }
-.tag { font-style: normal; color: var(--muted); }
+.works li { margin: 0 0 1.6rem; }
+.works .title { font-weight: 700; font-size: 1.2rem; }
+.works .meta { display: block; color: var(--muted); font-size: 0.95rem; }
+.works a { text-decoration: none; }
+.works a .title {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.works a:hover .title {                     /* the bit of fun: underline becomes a highlighter */
+  text-decoration-thickness: 0.35em;
+  text-underline-offset: -0.05em;
+  text-decoration-skip-ink: none;
+}
+.tag {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  color: var(--accent);
+  vertical-align: 0.2em;
+  margin-left: 0.3em;
+}
 
-.contact-list { list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.contact-list { list-style: none; margin: 2rem 0 0; padding: 0; font-size: 1.1rem; }
 .contact-list li { margin: 0 0 0.75rem; }
 
 footer {
   padding: 1.5rem 0 2rem;
-  border-top: 1px solid #ddd;
+  border-top: 2px solid var(--rule);
   color: var(--muted);
-  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.72rem;
 }
 
 .visually-hidden {
@@ -90,5 +148,3 @@ footer {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.works a { text-decoration: none; }
-.works a .title { text-decoration: underline; text-underline-offset: 0.15em; }
