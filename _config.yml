@@ -1,0 +1,11 @@
+# Jekyll settings, used by GitHub Pages and the local preview.
+
+# No theme: the site uses only its own style.css.
+theme: null
+
+# Kept out of the published site.
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/

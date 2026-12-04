@@ -1,0 +1,12 @@
+# Jekyll build output and caches
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Ruby gems installed for local preview
+vendor/
+.bundle/
+
+# macOS
+.DS_Store
