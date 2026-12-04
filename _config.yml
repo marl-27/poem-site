@@ -4,6 +4,7 @@
 # ---------------------------------------------------------------
 poet:
   name: LA Martin
+  tagline: "Poetry, fiction"   # shown after the name in the homepage's browser-tab title
   email_display: "lamartin272 [@] gmail [.] com"   # shown as plain text, not a link
   instagram: lamartinpoems    # the handle, without the @
   photo: images/la-martin.jpg
